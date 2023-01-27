@@ -1,1 +1,34 @@
-TBD
+# Reading List 
+
+A list of papers and tutorials that provide a good introduction to MR and its applications:
+
+## Genome-wide association studies 
+
+1. Uffelmann, E. et al. Genome-wide association studies. [Nat Rev Methods Primers 1, 59 (2021)](https://www.nature.com/articles/s43586-021-00056-9).
+2. Marees, A. T. et al. A tutorial on conducting genome‐wide association studies: Quality control and statistical analysis. [Int J Method Psych 27, e1608 (2018)](https://doi.org/10.1002%2Fmpr.1608).
+3. MacArthur, J. A. L. et al. Workshop proceedings: GWAS summary statistics standards and sharing. [Cell Genom 1, 100004 (2021)](https://doi.org/10.1016/j.xgen.2021.100004).
+       
+
+## Mendelian Randomization
+
+1. Sanderson, E. et al. Mendelian randomization. [Nat Rev Methods Primers 2, 6 (2022)](https://www.nature.com/articles/s43586-021-00092-5).
+2. Davies, N. M., Holmes, M. V. & Smith, G. D. Reading Mendelian randomisation studies: a guide, glossary, and checklist for clinicians. [Bmj 362, k601 (2017)](https://dx.doi.org/10.1136/bmj.k601).
+3. Hemani, G. et al. The MR-Base platform supports systematic causal inference across the human phenome. [Elife 7, e34408 (2018)](https://elifesciences.org/articles/34408).
+4. Skrivankova, V. W. et al. Strengthening the Reporting of Observational Studies in Epidemiology Using Mendelian Randomization. [Jama 326, 1614–1621 (2021)](https://jamanetwork.com/journals/jama/fullarticle/2785494).
+5. Skrivankova, V. W. et al. Strengthening the reporting of observational studies in epidemiology using mendelian randomisation (STROBE-MR): explanation and elaboration. [Bmj 375, n2233 (2021)](https://dx.doi.org/10.1136/bmj.n2233).
+  
+# Multivariable Mendelian Randomization 
+
+1. Sanderson, E. Multivariable Mendelian Randomization and Mediation. [Csh Perspect Med 11, a038984 (2020)](https://dx.doi.org/10.1101/cshperspect.a038984).
+2. Carter, A. R. et al. Mendelian randomisation for mediation analysis: current methods and challenges for implementation. [Eur J Epidemiol 36, 465–478 (2021)](https://link.springer.com/article/10.1007/s10654-021-00757-1).
+    
+
+## R packages, tutorials, and databases 
+- [GWAS Catalog](https://www.ebi.ac.uk/gwas/home): A database of genome-wide association studies and loci-trait associsation discovered. 
+- [MungeSumstats](https://neurogenomics.github.io/MungeSumstats/index.html): Tutorial for standardizing GWAS summary statistics using the `MungeSumstats` R package. 
+- [TwoSampleMR](https://mrcieu.github.io/TwoSampleMR/index.html): Tutorial for conducting Two-Sample Mendelian randomization using the `TwoSampleMR` R package
+- [MVMR](https://wspiller.github.io/MVMR/articles/MVMR.html): Tutorial for conducting multivariable Mendelian ranomization using the `MVMR` R package. 
+- [MendelianRandomization](https://cran.r-project.org/web/packages/MendelianRandomization/vignettes/Vignette_MR.pdf): Vignette for the `MendelianRandomization` R package.  
+- [MR Dictionary](https://mr-dictionary.mrcieu.ac.uk/): The definitive list of terms for Mendelian randomization research
+  
+
