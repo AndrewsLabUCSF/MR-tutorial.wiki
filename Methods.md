@@ -8,10 +8,12 @@ IVW:
 
 MR-Egger: 
 
-Weighted Mode: 
+Mode Based Estimators: 
 
-Weighted Median: 
+Median Based Estimators: 
 
+
+**Results:** In the fixed effects IVW analysis, higher geneticly predicted total cholesteroal levels are associated with increased risk of Alzheimer's disease. However, the majority of our pleiotropy robust methods are non-significant, suggesting that the causal effects may be biased.   
 
 ![alt text][mr_res]
 
@@ -23,10 +25,14 @@ The relationship between SNP effects on the exposure and SNP effects on the outc
 
 Forest plots can be used to display the Wald ratio for single SNPs and their combined effects. 
 
-![alt text][mr_forrest]
+![alt text][mr_forest]
 
 
-Sensetivity analyses are used to evaluate if the causal estimates are robust to violations of MR underlying assumptions. 
+Sensetivity analyses are used to evaluate if the causal estimates are robust to violations of MR underlying assumptions. The intercept term in MR-Egger regression can provide an indication of the presence of directional horizontal pleiotropy, and help to determine the robustness of the MR results. Directional horizontal pleiotropy refers to the situation where a genetic variant used as an instrumental variable in a Mendelian randomization (MR) study influences the exposure and outcome in the same direction. This can result in biased estimates of the causal effect of the exposure on the outcome, and compromise the validity of the MR results.
+
+We observe that the MR-Egger regression intercept for Total cholesterol onto AD is significant, suggesting that the IVW causal estimate is biased by directional horizontal pleiotropy. 
+
+![alt text][mr_plt]
 
 ## References 
 
@@ -40,3 +46,5 @@ Sensetivity analyses are used to evaluate if the causal estimates are robust to 
 [mr_scatter]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_scatter.png "MR Scatterplot"  
 
 [mr_forest]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_forrest.png "MR Forrest Plot"  
+
+[mr_plt]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_plt_res.png "MR Results Table"  
