@@ -9,13 +9,17 @@ Two-sample MR methods require the use of summary statistics from genome-wide ass
 - Hemani, G. et al. The MR-Base platform supports systematic causal inference across the human phenome. Elife 7, e34408 (2018).
 - Yavorska, O. O. & Burgess, S. MendelianRandomization: an R package for performing Mendelian randomization analyses using summarized data. Int J Epidemiol 46, dyx034 (2017).
 
-IVW: 
+**Methods**
 
-MR-Egger: 
+**IVW:** The simplest method for MR causal effect estimation is the inverse variance weighted (IVW) meta-analysis of each genetic instrument's Wald ratio. This is similar to conducting a weighted regression of SNP-exposure effects against SNP-outcome effects, with the regression line passing through the origin. Fixed effects IVW is the most powerful method for MR analysis and is widely accepted as the primary method. However, it assumes that there is no horizontal pleiotropy and is sensitive to violations of MR assumptions. Random effects IVW relaxes this assumption by allowing each SNP to have a different mean effect, providing an unbiased estimate if horizontal pleiotropy is present in a balanced manner. 
 
-Mode Based Estimators: 
+**Maximum likelihood:** The causal effect is estimated by direct maximization of the liklihood given the SNP-exposure and SNP-outcome effects and assuming a linear relationship between the exposure and outcome. May provide more reliable results in the presence of measurement error in the SNP-exposure effects, but assumes that there is no heterogeneity or horizontal pleiotropy.
 
-Median Based Estimators: 
+**MR-Egger:** The Inverse Variance Weighted (IVW) method can be modified to account for horizontal pleiotropy by including a non-zero intercept. This allows for an estimation of net horizontal pleiotropic effects even if they are not balanced or directional. However, this approach assumes that the horizontal pleiotropic effects are uncorrelated with the SNP-exposure effects, known as the InSIDE assumption. Despite this, the MR-Egger method may have lower precision, leading to a reduction in statistical power to detect causal relationships.      
+
+**Mode Based Estimators:** Clusters SNPs into groups based on similarity of their causal effects and returns the causal estimates based on the cluster with the largest number of SNPs. Weighting each SNPs contribution to the clustering by the inverse variance of its outcome of its outcome effect can be also be used. Returns an unbiased causal estimate when all the SNPs in the largest cluster are valid instruments.  
+
+**Median Based Estimators:** Estimating the causal effect by taking the median effect of all avaliable SNPs allows for only half the SNPs needing to be valid instruments. Weighting the contribution of each SNP by the inverse variance of its association with the outcome allows for stronger SNPs to contribute more towards the estimate. 
 
 
 **Results:** In the fixed effects IVW analysis, higher geneticly predicted total cholesteroal levels are associated with increased risk of Alzheimer's disease. However, the majority of our pleiotropy robust methods are non-significant, suggesting that the causal effects may be biased.   
@@ -45,6 +49,10 @@ We can estimate heterogeneity using [Cochran's Q Test](https://mr-dictionary.mrc
 
 ![alt text][mr_het]
 
+Funnel plots in which the estiamte for each SNP is plotted against its precision can be used to visually inspect for horizontal pleitropy, with asymmetry indicative of invalid instruments.
+
+![alt text][mr_funnel]
+
 Leave-one-out analysis can be used to determine if a MR causal estimate is driven or biased by a single SNP that might have a particualy large horizontal pleiotropic effect. The MR causal effect is re-estimated by sequentially droping one SNP at a time. 
 
 We observe dramatic changes in the MR causal estimates when two SNPs - rs7412 and rs75687619 - are droped from the anlaysis. This suggests that the IVW estimate is particuarlly sensetive to the inclusion of these variants and that they are potentially outliers.   
@@ -64,6 +72,8 @@ We observe dramatic changes in the MR causal estimates when two SNPs - rs7412 an
 [mr_scatter]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_scatter.png "MR Scatterplot"  
 
 [mr_forest]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_forrest.png "MR Forrest Plot"  
+
+[mr_funnel]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_funnel.png "MR Funnel Plot"  
 
 [mr_loo]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_loo.png "MR LOO Plot"  
 
