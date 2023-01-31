@@ -34,6 +34,12 @@ We observe that the MR-Egger regression intercept for Total cholesterol onto AD 
 
 ![alt text][mr_plt]
 
+Heterogeneity refers to the variability or diversity in the relationship between an exposure variable and an outcome variable across different genetic variants that are used as instrumental variables. Heterogeneity can arise due to several factors, including differences in the strength of the genetic associations with the exposure and outcome, differences in the direction of effect, or differences in the way that the genetic variants interact with other variables that may confound the relationship. Heterogeneity can pose a challenge for the validity of the MR results, as it may indicate that the assumption of a consistent relationship between the exposure and outcome across different SNPs is not met. If heterogeneity is present, it can indicate that the underlying causal relationship between the exposure and outcome is complex and cannot be captured by a single SNP or set of SNPs.
+
+We can estimate heterogeneity using Cochran's Q Test. We observe that there is significant heterogeneity in the IVW and MR-Egger analysis, further highlighting  that the IVW causal estimates are likely biased. 
+
+![alt text][mr_het]
+
 ## References 
 
 - Hayhurst, J. et al. A community driven GWAS summary statistics standard. Biorxiv 2022.07.15.500230 (2022) doi:10.1101/2022.07.15.500230.
@@ -47,4 +53,6 @@ We observe that the MR-Egger regression intercept for Total cholesterol onto AD 
 
 [mr_forest]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_forrest.png "MR Forrest Plot"  
 
-[mr_plt]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_plt_res.png "MR Results Table"  
+[mr_plt]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_plt.png "MR Pleiotropy Results Table"  
+
+[mr_het]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_het.png "MR Heterogenity Results Table"  
