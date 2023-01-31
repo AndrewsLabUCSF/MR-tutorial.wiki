@@ -20,6 +20,14 @@ The relationship between SNP effects on the exposure and SNP effects on the outc
 
 ![alt text][mr_scatter]
 
+
+Forest plots can be used to display the Wald ratio for single SNPs and their combined effects. 
+
+![alt text][mr_forrest]
+
+
+Sensetivity analyses are used to evaluate if the causal estimates are robust to violations of MR underlying assumptions. 
+
 ## References 
 
 - Hayhurst, J. et al. A community driven GWAS summary statistics standard. Biorxiv 2022.07.15.500230 (2022) doi:10.1101/2022.07.15.500230.
@@ -30,3 +38,5 @@ The relationship between SNP effects on the exposure and SNP effects on the outc
 [mr_res]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_res.png "MR Results Table"  
 
 [mr_scatter]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_scatter.png "MR Scatterplot"  
+
+[mr_forest]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_forrest.png "MR Forrest Plot"  
