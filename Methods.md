@@ -59,6 +59,14 @@ We observe dramatic changes in the MR causal estimates when two SNPs - rs7412 an
 
 ![alt text][mr_loo]
   
+## Radial MR 
+Soon<sup>TM</sup> 
+
+## LHC-MR 
+Soon<sup>TM</sup> 
+
+## Multivariable MR 
+Soon<sup>TM</sup> 
 
 ## References 
 
