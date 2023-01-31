@@ -16,6 +16,10 @@ Weighted Median:
 ![alt text][mr_res]
 
 
+The relationship between SNP effects on the exposure and SNP effects on the outcome can be visualized through a scatter plot. The slopes of the lines correspond to the estimated causal effect for each method. 
+
+![alt text][mr_scatter]
+
 ## References 
 
 - Hayhurst, J. et al. A community driven GWAS summary statistics standard. Biorxiv 2022.07.15.500230 (2022) doi:10.1101/2022.07.15.500230.
@@ -23,4 +27,6 @@ Weighted Median:
 - Murphy, A. E., Schilder, B. M. & Skene, N. G. MungeSumstats: A Bioconductor package for the standardisation and quality control of many GWAS summary statistics. Bioinformatics 37, btab665- (2021).
   
   
-[mr_res]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_res.png "MR Results"  
+[mr_res]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_res.png "MR Results Table"  
+
+[mr_scatter]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_scatter.png "MR Scatterplot"  
