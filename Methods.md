@@ -9,6 +9,8 @@ Two-sample MR methods require the use of summary statistics from genome-wide ass
 - Hemani, G. et al. The MR-Base platform supports systematic causal inference across the human phenome. Elife 7, e34408 (2018).
 - Yavorska, O. O. & Burgess, S. MendelianRandomization: an R package for performing Mendelian randomization analyses using summarized data. Int J Epidemiol 46, dyx034 (2017).
 
+<br>
+
 **Methods**
 
 **IVW:** The simplest method for MR causal effect estimation is the inverse variance weighted (IVW) meta-analysis of each genetic instrument's Wald ratio. This is similar to conducting a weighted regression of SNP-exposure effects against SNP-outcome effects, with the regression line passing through the origin. Fixed effects IVW is the most powerful method for MR analysis and is widely accepted as the primary method. However, it assumes that there is no horizontal pleiotropy and is sensitive to violations of MR assumptions. Random effects IVW relaxes this assumption by allowing each SNP to have a different mean effect, providing an unbiased estimate if horizontal pleiotropy is present in a balanced manner. 
@@ -21,6 +23,7 @@ Two-sample MR methods require the use of summary statistics from genome-wide ass
 
 **Median Based Estimators:** Estimating the causal effect by taking the median effect of all avaliable SNPs allows for only half the SNPs needing to be valid instruments. Weighting the contribution of each SNP by the inverse variance of its association with the outcome allows for stronger SNPs to contribute more towards the estimate. 
 
+<br>
 
 **Results:** In the fixed effects IVW analysis, higher geneticly predicted total cholesteroal levels are associated with increased risk of Alzheimer's disease. However, the majority of our pleiotropy robust methods are non-significant, suggesting that the causal effects may be biased.   
 
@@ -66,12 +69,17 @@ Soon<sup>TM</sup>
 Soon<sup>TM</sup> 
 
 ## Multivariable MR 
+Multivariable Mendelian randomization (MVMR) can be used to estimate the causal relationships between multiple exposures and a single outcome. It is particularly useful in situations where multiple exposures are related and have potential inter-related effects on the outcome of interest. MVMR can help to disentangle the complex relationships between these exposures and provide insights into their independent causal effects. Examples of situations where MVMR can be useful include the estimation of the independent effects of related risk factors such as lipid fractions on an outcome, or the assessment of the independent effects of a primary risk factor and a secondary mediator on a disease outcome.
+
+<br>
+
 **Tools & Publications:** R, [TwoSampleMR](https://github.com/MRCIEU/TwoSampleMR), [MendelianRandomization](https://cran.r-project.org/web/packages/MendelianRandomization/index.html), [MVMR](https://github.com/WSpiller/MVMR), [RMVMR](https://github.com/WSpiller/RMVMR)
 
 - Hemani, G. et al. The MR-Base platform supports systematic causal inference across the human phenome. [Elife 7, e34408 (2018)]( https://doi.org/10.7554/eLife.34408)
 - Yavorska, O. O. & Burgess, S. MendelianRandomization: an R package for performing Mendelian randomization analyses using summarized data. [Int J Epidemiol 46, dyx034 (2017)](https://doi.org/10.1093/ije/dyx034).
 - Sanderson, E., Spiller, W. & Bowden, J. Testing and correcting for weak and pleiotropic instruments in two‐sample multivariable Mendelian randomization. [Stat Med 40, 5434–5452 (2021)](https://doi.org/10.1002/sim.9133).
-  
+
+<br>
 
 **Harmonizing SumStats for MVMR** 
 
@@ -138,11 +146,24 @@ One issues to be aware of is that five of the exposure SNPs are GWS for AD and a
 | TRUE        | TRUE        | FALSE      | 22 | 
 | TRUE        | TRUE        | TRUE       | 2  | 
 
-
 <br>
 
 **Identify proxy variants for any SNPs that missing in the outcome.** This step involves identifying proxy variants for any SNPs that are not present in the outcome dataset. This is necessary to ensure that the outcome dataset is complete and that all relevant SNPs are included in the analysis.
 
+**Harmonized exposure and outcome datasets.** In order to perform MR the effect of a SNP on an outcome and exposure must be harmonised to be relative to the same allele.
+
+<br>
+
+**Results**
+Using our core univariable MR methods, we observed that higher geneticly predicted LDL and HDL are associated with increased and reduced risk of AD respectivly. However, as with total cholesteroal levels we do observed significant heterogentity suggesting that the IVW estimates are unlikely to be biased.
+
+![alt text][mvmr_uni_res]
+
+![alt text][mvmr_uni_scatter]
+
+![alt text][mvmr_uni_plt]
+
+![alt text][mvmr_uni_het]
 
 ## References 
 
@@ -167,4 +188,13 @@ One issues to be aware of is that five of the exposure SNPs are GWS for AD and a
 
 [mvmr_gws_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_gws_venn.svg "MVMRR GWS Venn Diagram"  
 
-[mvmr_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_venn.svg "MVMRR Venn Diagram"  
+[mvmr_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mvmr_venn.svg "MVMRR Venn Diagram"  
+
+[mvmr_uni_res]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_uni_res.png "MVMRR Uni res"  
+
+[mvmr_uni_scatter]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mr_scatter_funnel.png "MVMRR Uni scatter"  
+
+[mvmr_uni_het]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_uni_het.png "MVMRR Uni het"  
+
+[mvmr_uni_plt]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_uni_plt.png "MVMRR Uni plt"  
+
