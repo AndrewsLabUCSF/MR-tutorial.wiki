@@ -73,11 +73,13 @@ Multivariable Mendelian randomization (MVMR) can be used to estimate the causal 
 
 <br>
 
-**Tools & Publications:** R, [TwoSampleMR](https://github.com/MRCIEU/TwoSampleMR), [MendelianRandomization](https://cran.r-project.org/web/packages/MendelianRandomization/index.html), [MVMR](https://github.com/WSpiller/MVMR), [RMVMR](https://github.com/WSpiller/RMVMR)
+**Tools & Publications:** R, [TwoSampleMR](https://github.com/MRCIEU/TwoSampleMR), [MendelianRandomization](https://cran.r-project.org/web/packages/MendelianRandomization/index.html), [MVMR](https://github.com/WSpiller/MVMR), [RMVMR](https://github.com/WSpiller/RMVMR), [MVMRmode](https://github.com/bar-woolf/MVMRmode/wiki)
 
 - Hemani, G. et al. The MR-Base platform supports systematic causal inference across the human phenome. [Elife 7, e34408 (2018)]( https://doi.org/10.7554/eLife.34408)
 - Yavorska, O. O. & Burgess, S. MendelianRandomization: an R package for performing Mendelian randomization analyses using summarized data. [Int J Epidemiol 46, dyx034 (2017)](https://doi.org/10.1093/ije/dyx034).
 - Sanderson, E., Spiller, W. & Bowden, J. Testing and correcting for weak and pleiotropic instruments in two‐sample multivariable Mendelian randomization. [Stat Med 40, 5434–5452 (2021)](https://doi.org/10.1002/sim.9133).
+- Woolf, B., Gill, D., Grant, A. J. & Burgess, S. MVMRmode: Introducing an R package for plurality valid estimators for multivariable Mendelian randomisation. [medRxiv (2023)](https://www.medrxiv.org/content/10.1101/2023.01.09.23284345v1).
+  
 
 <br>
 
@@ -156,7 +158,7 @@ One issues to be aware of is that five of the exposure SNPs are GWS for AD and a
 
 **Results**
 
-Using our core univariable MR methods, we observed that higher geneticly predicted LDL and HDL are associated with increased and reduced risk of AD respectivly. However, as with total cholesteroal levels we do observed significant heterogentity suggesting that the IVW estimates are unlikely to be biased.
+Using our core univariable MR methods, we observed that higher geneticly predicted LDL and HDL are associated with increased and reduced risk of AD respectivly. However, as with total cholesteroal levels we do observed significant heterogentity suggesting that the IVW estimates are likely to be biased.
 
 ![alt text][mvmr_uni_res]
 
@@ -165,6 +167,10 @@ Using our core univariable MR methods, we observed that higher geneticly predict
 ![alt text][mvmr_uni_plt]
 
 ![alt text][mvmr_uni_het]
+
+<br>
+
+
 
 ## References 
 
