@@ -66,7 +66,16 @@ Soon<sup>TM</sup>
 Soon<sup>TM</sup> 
 
 ## Multivariable MR 
-Soon<sup>TM</sup> 
+**Tools & Publications:** R, [TwoSampleMR](https://github.com/MRCIEU/TwoSampleMR), [MendelianRandomization](https://cran.r-project.org/web/packages/MendelianRandomization/index.html), [MVMR](https://github.com/WSpiller/MVMR), [RMVMR](https://github.com/WSpiller/RMVMR)
+
+- Hemani, G. et al. The MR-Base platform supports systematic causal inference across the human phenome. [Elife 7, e34408 (2018)]( https://doi.org/10.7554/eLife.34408)
+- Yavorska, O. O. & Burgess, S. MendelianRandomization: an R package for performing Mendelian randomization analyses using summarized data. [Int J Epidemiol 46, dyx034 (2017)](https://doi.org/10.1093/ije/dyx034).
+- Sanderson, E., Spiller, W. & Bowden, J. Testing and correcting for weak and pleiotropic instruments in two‐sample multivariable Mendelian randomization. [Stat Med 40, 5434–5452 (2021)](https://doi.org/10.1002/sim.9133).
+  
+
+**Harmonizing SumStats for MVMR:** 
+
+![alt text][mvmr_venn]
 
 ## References 
 
@@ -88,3 +97,5 @@ Soon<sup>TM</sup>
 [mr_plt]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_plt.png "MR Pleiotropy Results Table"  
 
 [mr_het]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_het.png "MR Heterogenity Results Table"  
+
+[mvmr_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_venn.svg "MVMRR Venn Diagram"  
