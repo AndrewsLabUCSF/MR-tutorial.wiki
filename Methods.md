@@ -158,7 +158,7 @@ One issues to be aware of is that five of the exposure SNPs are GWS for AD and a
 
 **Results**
 
-Using our core univariable MR methods, we observed that higher geneticly predicted LDL and HDL are associated with increased and reduced risk of AD respectivly. However, as with total cholesteroal levels we do observed significant heterogentity suggesting that the IVW estimates are likely to be biased.
+Using the core univariable MR methods, we observed that higher geneticly predicted LDL and HDL are associated with increased and reduced risk of AD respectivly. However, as with total cholesteroal levels we do observed significant heterogentity suggesting that the IVW estimates are likely to be biased.
 
 ![alt text][mvmr_uni_res]
 
@@ -170,6 +170,13 @@ Using our core univariable MR methods, we observed that higher geneticly predict
 
 <br>
 
+Extending these analyses into a multivariable framework we are able to determine the independent effects of LDL and HDL cholesterol levels on AD. We observed that higher geneticly predicted LDL remains significantly causaly associated with increased AD risk, while the causaly effect of HDL on AD is now non-significant. 
+
+![alt text][mvmr_res_tab]
+
+We can use Radial-MVMR to plot MVMR causal estimates. 
+
+![alt text][rmvmr_scatter]
 
 
 ## References 
@@ -204,4 +211,8 @@ Using our core univariable MR methods, we observed that higher geneticly predict
 [mvmr_uni_het]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mvmr_uni_het.png "MVMRR Uni het"  
 
 [mvmr_uni_plt]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mvmr_uni_plt.png "MVMRR Uni plt"  
+
+[mvmr_res_tab]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mvmr_res.png "MVMRR Res table"  
+
+[rmvmr_scatter]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/rmvmr_scatter_funnel.png "RMVMR"  
 
