@@ -73,9 +73,76 @@ Soon<sup>TM</sup>
 - Sanderson, E., Spiller, W. & Bowden, J. Testing and correcting for weak and pleiotropic instruments in two‐sample multivariable Mendelian randomization. [Stat Med 40, 5434–5452 (2021)](https://doi.org/10.1002/sim.9133).
   
 
-**Harmonizing SumStats for MVMR:** 
+**Harmonizing SumStats for MVMR** 
+
+MVMR involves the simultaneous use of multiple exposures as instrumental variables in the analysis of a single outcome. As such, harmonizing the exposure and outcome datasets for MVMR is a more complex process than in univariable MR as it requires conducting multiple clumping and proxy-variant procedures. The following is a step-by-step guide to harmonizing the exposure and outcome datasets for MVMR using LDL and HDL cholesterol levels as the exposures, and AD as the outcome: 
+
+<br>
+
+**Perform clumping to obtain independent genome-wide significant variants for each exposure.** This step involves identifying the SNPs that are independently associated with each exposure and are significant at the genome-wide level.
+
+There are 79 and 89 independent genome-wide significant SNPS for LDL and HDL respectivly. 
+
+<br>
+
+**Combine the exposure SNP lists and extract all the SNPs from each exposure.** This step combines the lists of SNPs for each exposure and extracts all the SNPs that are present in each exposure.
+
+There are 164 uniques SNPs across the LDL and HDL SNP list - 76 unique to LDL, 85 to HDL, and four that are shared. 
+
+![alt text][mvmr_gws_venn]
+
+
+Extracting these 164 SNPs from the LDL and HDL SumStats we get the following count of genome-wide significant SNPs. 
+
+| LDL < 5e-08 | HDL < 5e-08 | n |
+| ----------- | ----------- | -- |
+| FALSE       |   TRUE      | 76 |
+| TRUE        |   FALSE     | 64 |
+| TRUE        |   TRUE      | 24 |
+
+<br>
+
+**Identify proxy variants for any SNPs that are missing in each exposure.** This step involves identifying proxy variants for any SNPs that are not present in each exposure dataset. This is necessary to ensure that the exposure datasets are complete and that all relevant SNPs are included in the analysis.
+
+There are no missing variants across LDL/HDL SumStats, as such there is no need identify proxy variants
+
+<br>
+
+**Perform LD clumping on the combined SNP list to retain indepdent SNPs.** This step is performed to reduce the risk of spurious results arising due to multi-collinearity by including correlated SNPs. 
+
+From the above the table we can see that there are 24 SNPs which are GWS across both HDL and LDL. After LD clumping on the smallest p-value from the exposures, we retain 136 of the 164 SNPs.     
+
+| LDL < 5e-08 | HDL < 5e-08 | n |
+| ----------- | ----------- | -- |
+| FALSE       |   TRUE      | 66 |
+| TRUE        |   FALSE     | 57 |
+| TRUE        |   TRUE      | 13 |
+
+<br>
+
+**Extract exposures SNPs from the outcome GWAS.** This step involves extracting the SNPs that are associated with the exposures from the genome-wide association study of the outcome. 
+
+Of the 136 exposures SNPs, 135 are avaliable in the AD SumStats.  
 
 ![alt text][mvmr_venn]
+
+One issues to be aware of is that five of the exposure SNPs are GWS for AD and are violating the [exclusion restriction assumption](https://mr-dictionary.mrcieu.ac.uk/term/exclusion-restriction/).
+
+| LDL < 5e-08 | HDL < 5e-08 | AD < 5e-08 | n  |
+| ----------- | ----------- | ---------- | -- |
+| FALSE       | TRUE        | FALSE      | 74 | 
+| FALSE       | TRUE        | TRUE       | 1  | 
+| FALSE       | TRUE        | NA         | 1  | 
+| TRUE        | FALSE       | FALSE      | 62 | 
+| TRUE        | FALSE       | TRUE       | 2  | 
+| TRUE        | TRUE        | FALSE      | 22 | 
+| TRUE        | TRUE        | TRUE       | 2  | 
+
+
+<br>
+
+**Identify proxy variants for any SNPs that missing in the outcome.** This step involves identifying proxy variants for any SNPs that are not present in the outcome dataset. This is necessary to ensure that the outcome dataset is complete and that all relevant SNPs are included in the analysis.
+
 
 ## References 
 
@@ -97,5 +164,7 @@ Soon<sup>TM</sup>
 [mr_plt]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_plt.png "MR Pleiotropy Results Table"  
 
 [mr_het]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mr_het.png "MR Heterogenity Results Table"  
+
+[mvmr_gws_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_gws_venn.svg "MVMRR GWS Venn Diagram"  
 
 [mvmr_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_venn.svg "MVMRR Venn Diagram"  
