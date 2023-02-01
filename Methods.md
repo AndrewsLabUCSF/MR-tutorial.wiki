@@ -178,6 +178,19 @@ We can use Radial-MVMR to plot MVMR causal estimates.
 
 ![alt text][rmvmr_scatter]
 
+As with the univariable MR models we can estimated heterogenity for the IVW model
+
+- Qstat: 681.9149
+- Qpval: 1.007841e-75
+
+Importantly, we also need to consider the strength of the instruments for each exposure. As a rule of thumb, the F-statistic should be above 10. 
+
+|          | exposure1 | exposure2 |
+|      -    | - | - |
+| F-statistic | 70.85811 | 77.75899 | 
+
+
+TODO: Q- and F-statistics are estimated assuming a genetic covariance of 0. Re-estimate based on phenotypic correlations calcuated from PhenoSpD. 
 
 ## References 
 
