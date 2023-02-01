@@ -215,7 +215,7 @@ TODO: Q- and F-statistics are estimated assuming a genetic covariance of 0. Re-e
 
 [mvmr_gws_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_gws_venn.svg "MVMRR GWS Venn Diagram"  
 
-[mvmr_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mvmr_venn.svg "MVMRR Venn Diagram"  
+[mvmr_venn]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/plots/mvmr_venn.svg "MVMRR Venn Diagram"  
 
 [mvmr_uni_res]: https://github.com/AndrewsLabUCSF/MR-tutorial/blob/main/results/tables/mvmr_uni_res.png "MVMRR Uni res"  
 
